@@ -49,15 +49,20 @@
 - Unik feature: 2 % av sparbeloppet skänks årligen till en ideell organisation som spararen väljer.
 - 3y/5y-avkastning saknas i hämtad data — verifieras separat.
 
-## Kandidat (konfidens: candidate, ej confirmed)
+## Diskvalificerade efter verifiering
 
-### 6. Swedbank Robur Access Edge Global A
+### Swedbank Robur Access Edge Global A — UTESLUTEN
 - ISIN: SE0014429353
-- SFDR-status: **inte direkt visad** på fondsidan i hämtad data.
-- Cision-pressrelease talar om "Paris Aligned" Access Edge-fonder: <https://news.cision.com/swedbank/r/swedbank-robur-launches-yet-another-new--paris-aligned--access-edge-fund,c3204616>
-- Avkastning (kumulativ): 1y 21.03 %, 5y 77.68 %, 3y saknas
-- Avgift: 0.28 % (förvaltning 0.20 %), Risk: 4/7
-- Markerad som candidate — kräver verifiering av SFDR-status via KID/prospekt.
+- Var initialt med som "candidate" eftersom Cision-pressrelease beskrev Access Edge-serien som "Paris Aligned" och en sökträff antydde art.9.
+- **Verifierad mot fondsidan 2026-05-05:** klassad som **SFDR artikel 8**, inte artikel 9.
+  Källa: <https://swedbankrobur.fondlista.se/sv/1/details/SE0014429353>
+- Slutsats: "Paris Aligned" + 50 % lägre koldioxidavtryck räcker inte för art.9.
+  Fonden främjar miljömässiga egenskaper (art.8) men har inte hållbara investeringar
+  som *mål* (vilket art.9 kräver).
+- Borttagen ur datasetet eftersom urvalet är art.9, inte art.8.
+
+### Tidigare också uteslutna
+- Transition Global / Transition Energy — sökresultat indikerar artikel 8.
 
 ## Avgränsningar och noteringar
 

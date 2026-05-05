@@ -180,40 +180,6 @@
       },
       "fetchedAt": "2026-05-05",
       "notes": "Startade 2023-09-07 — kort historik. Endast 1y-avkastning tillgänglig. Värderingsdatum framgår inte explicit."
-    },
-    {
-      "name": "Swedbank Robur Access Edge Global A",
-      "isin": "SE0014429353",
-      "company": "Swedbank Robur",
-      "type": "Aktiefond",
-      "sfdrArticle": 9,
-      "sfdrConfidence": "candidate",
-      "sfdrQuote": null,
-      "darkGreenReason": "Robur har lanserat Access Edge-serien som 'Paris Aligned'-fonder med ~50 % lägre koldioxidavtryck än jämförelseindex och ~10 % allokerat till bolag som bidrar till klimatomställningen. Sökresultat indikerar SFDR-artikel 9, men SFDR-klassningen syns inte direkt på den hämtade fondsidan — bör verifieras i KID/prospekt.",
-      "ethicalReason": "Klimatinriktning enligt Parisavtalet, exklusionspolicy enligt Roburs ramverk.",
-      "return5y": 77.68,
-      "return3y": null,
-      "return1y": 21.03,
-      "returnBasis": "cumulative",
-      "returnAsOf": "2026-05-05",
-      "fee": 0.28,
-      "feeManagement": 0.20,
-      "risk": 4,
-      "inceptionDate": null,
-      "links": {
-        "swedbank": "https://swedbankrobur.fondlista.se/fund/F000015OHL/access-edge-global-a?lang=sv",
-        "company": "https://www.swedbankrobur.se/fonder-och-kurser.html",
-        "kid": null
-      },
-      "sources": {
-        "sfdr": "https://news.cision.com/swedbank/r/swedbank-robur-launches-yet-another-new--paris-aligned--access-edge-fund,c3204616",
-        "returns": "https://swedbankrobur.fondlista.se/fund/F000015OHL/access-edge-global-a?lang=sv",
-        "fee": "https://swedbankrobur.fondlista.se/fund/F000015OHL/access-edge-global-a?lang=sv",
-        "risk": "https://swedbankrobur.fondlista.se/fund/F000015OHL/access-edge-global-a?lang=sv",
-        "swedbankAvailability": "https://swedbankrobur.fondlista.se/fund/F000015OHL/access-edge-global-a?lang=sv"
-      },
-      "fetchedAt": "2026-05-05",
-      "notes": "MARKERAD SOM KANDIDAT: SFDR artikel 9-status framgår inte direkt på fondsidan i hämtad data. Webbsökning indikerar Paris Aligned/artikel 9, men direkt citat saknas. 3y-avkastning saknas på sidan."
     }
   ]
 }
