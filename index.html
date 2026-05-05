@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mörkgröna (SFDR artikel 9) och etiska fonder som går att köpa via Swedbank, rangordnade efter historisk avkastning. Alla siffror är källbelagda." />
+  <title>Mörkgröna fonder hos Swedbank — topplista</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Mörkgröna fonder hos Swedbank</h1>
+      <p class="tagline">
+        SFDR artikel&nbsp;9-fonder med etisk profil som går att köpa via Swedbank,
+        rangordnade efter historisk avkastning. Varje datapunkt har en källa.
+      </p>
+    </div>
+  </header>
+
+  <div class="disclaimer container" role="note">
+    <strong>Viktigt:</strong> Historisk avkastning är ingen garanti för framtida
+    avkastning. Sidan är ett research-verktyg, inte rådgivning. Verifiera alltid
+    aktuella siffror och SFDR-status hos fondbolaget innan du investerar.
+  </div>
+
+  <main class="container">
+    <section class="meta" aria-label="Senast uppdaterad">
+      <span id="meta-updated" class="meta-pill">Datakälla: <code>data/funds.json</code></span>
+      <span id="meta-count" class="meta-pill">—</span>
+      <a class="meta-link" href="roadmap.md">roadmap.md</a>
+      <a class="meta-link" href="README.md">README</a>
+    </section>
+
+    <section class="controls" aria-label="Filter och sortering">
+      <div class="control">
+        <label for="f-type">Fondtyp</label>
+        <select id="f-type">
+          <option value="">Alla</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="f-company">Fondbolag</label>
+        <select id="f-company">
+          <option value="">Alla</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="f-fee">Max avgift (%)</label>
+        <input id="f-fee" type="number" step="0.01" min="0" placeholder="t.ex. 1.5" />
+      </div>
+      <div class="control">
+        <label for="f-risk">Max risk (1–7)</label>
+        <input id="f-risk" type="number" min="1" max="7" placeholder="t.ex. 5" />
+      </div>
+      <div class="control">
+        <label for="f-min5y">Min 5y-avk (%)</label>
+        <input id="f-min5y" type="number" step="0.1" placeholder="t.ex. 5" />
+      </div>
+      <div class="control">
+        <label for="f-confirmed">SFDR</label>
+        <select id="f-confirmed">
+          <option value="">Alla</option>
+          <option value="confirmed">Endast bekräftad art. 9</option>
+          <option value="candidate">Kandidater</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="f-sort">Sortera</label>
+        <select id="f-sort">
+          <option value="rank">Bäst avkastning (5y → 3y → 1y)</option>
+          <option value="fee-asc">Lägst avgift</option>
+          <option value="risk-asc">Lägst risk</option>
+          <option value="name-asc">Fondnamn (A–Ö)</option>
+        </select>
+      </div>
+      <button id="f-reset" type="button" class="reset">Rensa filter</button>
+    </section>
+
+    <section id="section-equity" class="fund-section" aria-labelledby="h-equity">
+      <h2 id="h-equity">Aktiefonder</h2>
+      <div class="fund-grid" data-bucket="equity"></div>
+      <p class="empty" hidden>Inga aktiefonder matchar filtren.</p>
+    </section>
+
+    <section id="section-bond" class="fund-section" aria-labelledby="h-bond">
+      <h2 id="h-bond">Räntefonder</h2>
+      <div class="fund-grid" data-bucket="bond"></div>
+      <p class="empty" hidden>Inga räntefonder matchar filtren.</p>
+    </section>
+
+    <section id="section-mixed" class="fund-section" aria-labelledby="h-mixed">
+      <h2 id="h-mixed">Blandfonder</h2>
+      <div class="fund-grid" data-bucket="mixed"></div>
+      <p class="empty" hidden>Inga blandfonder matchar filtren.</p>
+    </section>
+
+    <section id="section-short" class="fund-section short" aria-labelledby="h-short">
+      <h2 id="h-short">Fonder med kort historik (&lt; 5 år)</h2>
+      <p class="muted">Visas separat eftersom 5-årsavkastning saknas — direkt jämförelse är inte rättvis.</p>
+      <div class="fund-grid" data-bucket="short"></div>
+      <p class="empty" hidden>Inga fonder med kort historik matchar filtren.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Källor visas som chips på varje fondkort. Svenska fondsidor anger SFDR-klassning,
+        avgift, risk och avkastning enligt EU:s regelverk (SFDR/PRIIPS/KID). Vid
+        oklarhet — gå alltid till fondbolagets officiella faktablad.
+      </p>
+      <p class="small">
+        <a href="https://github.com/gitjoda71/swedbank-morkgrona-fonder" target="_blank" rel="noopener">
+          Källkod &amp; data på GitHub
+        </a>
+        · Uppdaterad <span id="footer-date">—</span>
+      </p>
+    </div>
+  </footer>
+
+  <template id="tpl-fund">
+    <article class="fund-card">
+      <header class="fund-head">
+        <div>
+          <h3 class="fund-name"></h3>
+          <p class="fund-sub">
+            <span class="company"></span>
+            <span class="dot">·</span>
+            <span class="isin"></span>
+          </p>
+        </div>
+        <span class="sfdr-badge"></span>
+      </header>
+
+      <div class="fund-body">
+        <div class="returns" aria-label="Avkastning">
+          <div class="ret"><span class="lbl">5 år</span><span class="val r5"></span></div>
+          <div class="ret"><span class="lbl">3 år</span><span class="val r3"></span></div>
+          <div class="ret"><span class="lbl">1 år</span><span class="val r1"></span></div>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Avgift</dt><dd class="fee"></dd></div>
+          <div><dt>Risk</dt><dd class="risk"></dd></div>
+          <div><dt>Typ</dt><dd class="ftype"></dd></div>
+        </dl>
+
+        <div class="reasons">
+          <p class="why-green"><strong>Mörkgrön för att:</strong> <span></span></p>
+          <p class="why-ethical"><strong>Etisk för att:</strong> <span></span></p>
+        </div>
+
+        <div class="links"></div>
+        <div class="sources" aria-label="Källor"></div>
+
+        <p class="meta-line">
+          Data hämtad <span class="fetched-at">—</span><span class="notes-wrap" hidden> · <em class="notes"></em></span>
+        </p>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "lastUpdated": "2026-05-05",
+    "schemaVersion": 1,
+    "returnBasisNote": "Avkastningssiffror för 1y/3y/5y är KUMULATIVA enligt Swedbank Roburs fondlista, inte annualiserade. Fonder utan 5y-historik visas separat under 'Kort historik'.",
+    "selectionCriteria": "SFDR artikel 9 (mörkgröna) eller motsvarande direkt klassificering hos fondbolaget, köpbara via Swedbank. Confidence='confirmed' kräver direkt citat från fondbolagets sida; 'candidate' = stark indikation men ej direkt citat hittat.",
+    "sources": [
+      "https://swedbankrobur.fondlista.se/",
+      "https://www.swedbankrobur.se/",
+      "https://www.swedbank.se/privat/spara-och-placera/fonder/hallbarhet-i-fonder.html"
+    ]
+  },
+  "funds": [
+    {
+      "name": "Swedbank Robur Global Impact A",
+      "isin": "SE0011167899",
+      "company": "Swedbank Robur",
+      "type": "Aktiefond",
+      "sfdrArticle": 9,
+      "sfdrConfidence": "confirmed",
+      "sfdrQuote": "Fonden har hållbara investeringar som mål och är en så kallad artikel 9-fond i enlighet Sustainable Finance Disclosure Regulation (SFDR-regelverket).",
+      "darkGreenReason": "Hållbara investeringar är fondens uttalade mål. Investerar i bolag vars produkter/tjänster bidrar till FN:s globala mål (SDG) med mätbar positiv social och miljömässig effekt.",
+      "ethicalReason": "Tematisk inriktning på FN:s globala mål, exklusionsregler enligt Roburs hållbarhetsramverk, mätbar impact-rapportering.",
+      "return5y": 53.68,
+      "return3y": 31.57,
+      "return1y": 21.91,
+      "returnBasis": "cumulative",
+      "returnAsOf": "2026-04-30",
+      "fee": 0.77,
+      "feeManagement": 0.70,
+      "risk": 4,
+      "inceptionDate": "2018-05-29",
+      "links": {
+        "swedbank": "https://swedbankrobur.fondlista.se/sv/1/details/SE0011167899",
+        "company": "https://www.swedbankrobur.se/fonder-och-kurser/swedbank-robur-global-impact.html",
+        "kid": "https://internetbank.swedbank.se/ConditionsEarchive/download?bankid=1111&id=WEBDOC-PRODE109224192"
+      },
+      "sources": {
+        "sfdr": "https://swedbankrobur.fondlista.se/sv/1/details/SE0011167899",
+        "returns": "https://swedbankrobur.fondlista.se/sv/1/details/SE0011167899",
+        "fee": "https://swedbankrobur.fondlista.se/sv/1/details/SE0011167899",
+        "risk": "https://swedbankrobur.fondlista.se/sv/1/details/SE0011167899",
+        "swedbankAvailability": "https://swedbankrobur.fondlista.se/sv/1/details/SE0011167899"
+      },
+      "fetchedAt": "2026-05-05",
+      "notes": "Avkastningssiffror är kumulativa, inte annualiserade. Datum 2026-04-30."
+    },
+    {
+      "name": "Swedbank Robur Climate Bond High Yield A",
+      "isin": "SE0010598367",
+      "company": "Swedbank Robur",
+      "type": "Räntefond",
+      "sfdrArticle": 9,
+      "sfdrConfidence": "confirmed",
+      "sfdrQuote": "Article 9 fund according to Sustainable Finance Disclosure Regulation",
+      "darkGreenReason": "Räntefond som primärt investerar globalt i företagsobligationer (high yield) utgivna för att uppnå ett hållbart samhälle enligt FN:s globala mål med fokus på klimat (hållbar energi, miljöskydd, klimatåtgärder).",
+      "ethicalReason": "Specifik inriktning på 'gröna obligationer' och klimatprojekt, Roburs exklusionspolicy gäller, fokus på FN:s SDG.",
+      "return5y": 16.52,
+      "return3y": 21.53,
+      "return1y": 3.74,
+      "returnBasis": "cumulative",
+      "returnAsOf": "2026-05-05",
+      "fee": 1.14,
+      "feeManagement": 0.80,
+      "risk": 2,
+      "inceptionDate": "2018-01-15",
+      "links": {
+        "swedbank": "https://swedbankrobur.fondlista.se/en/1/details/SE0010598367",
+        "company": "https://www.swedbankrobur.se/fonder-och-kurser/klimatfonder/climate-bond-high-yield.html",
+        "kid": null
+      },
+      "sources": {
+        "sfdr": "https://swedbankrobur.fondlista.se/en/1/details/SE0010598367",
+        "returns": "https://swedbankrobur.fondlista.se/en/1/details/SE0010598367",
+        "fee": "https://swedbankrobur.fondlista.se/en/1/details/SE0010598367",
+        "risk": "https://swedbankrobur.fondlista.se/en/1/details/SE0010598367",
+        "swedbankAvailability": "https://swedbankrobur.fondlista.se/en/1/details/SE0010598367"
+      },
+      "fetchedAt": "2026-05-05",
+      "notes": "Avkastningssiffror är kumulativa enligt fondlista.se. Värderingsdatum framgår inte explicit på sidan."
+    },
+    {
+      "name": "Swedbank Humanfond",
+      "isin": "SE0000708950",
+      "company": "Swedbank Robur",
+      "type": "Aktiefond",
+      "sfdrArticle": 9,
+      "sfdrConfidence": "confirmed",
+      "sfdrQuote": "Fonden klassas som mörkgrön enligt EU:s regelverk SFDR.",
+      "darkGreenReason": "Investerar i bolag som bedöms bidra till FN:s 17 globala hållbarhetsmål (SDG). Klassad som mörkgrön (artikel 9) av Swedbank Robur.",
+      "ethicalReason": "2 % av sparbeloppet skänks årligen till en ideell organisation som spararen själv väljer. Tematisk inriktning på FN:s SDG. Roburs exklusionspolicy gäller.",
+      "return5y": null,
+      "return3y": null,
+      "return1y": 19.62,
+      "returnBasis": "cumulative",
+      "returnAsOf": "2026-05-05",
+      "fee": 0.03,
+      "feeManagement": 0.00,
+      "risk": 4,
+      "inceptionDate": null,
+      "links": {
+        "swedbank": "https://www.swedbank.se/privat/spara-och-placera/fonder/hallbarhet-i-fonder/humanfond.html",
+        "company": "https://www.swedbankrobur.se/fonder-och-kurser/humanfond.html",
+        "kid": null
+      },
+      "sources": {
+        "sfdr": "https://www.swedbank.se/privat/spara-och-placera/fonder/hallbarhet-i-fonder/humanfond.html",
+        "returns": "https://swedbankrobur.fondlista.se/fund/F0GBR04KCE/swedbank-humanfond?lang=sv",
+        "fee": "https://swedbankrobur.fondlista.se/fund/F0GBR04KCE/swedbank-humanfond?lang=sv",
+        "risk": "https://swedbankrobur.fondlista.se/fund/F0GBR04KCE/swedbank-humanfond?lang=sv",
+        "swedbankAvailability": "https://www.swedbank.se/privat/spara-och-placera/fonder/hallbarhet-i-fonder/humanfond.html"
+      },
+      "fetchedAt": "2026-05-05",
+      "notes": "Endast 1y-avkastning visas på fondlista. 3y/5y framgår ej i hämtad data — bör verifieras separat. Förvaltningsavgift 0,00 % är ovanligt lågt eftersom 2 % av insättningen istället går till välgörenhet."
+    },
+    {
+      "name": "Swedbank Robur Climate Impact A",
+      "isin": "SE0015948963",
+      "company": "Swedbank Robur",
+      "type": "Aktiefond",
+      "sfdrArticle": 9,
+      "sfdrConfidence": "confirmed",
+      "sfdrQuote": "Fonden har hållbara investeringar som mål och är en så kallad artikel 9-fond i enlighet Sustainable Finance Disclosure Regulation (SFDR-regelverket).",
+      "darkGreenReason": "Aktivt förvaltad aktiefond med kvantitativ metod, placerar globalt i bolag som bidrar till FN:s mål för hållbar energi (mål 7) och bekämpning av klimatförändringar (mål 13).",
+      "ethicalReason": "Specifik klimatinriktning, exklusionspolicy, screening mot SDG 7 och 13.",
+      "return5y": null,
+      "return3y": 27.53,
+      "return1y": 27.13,
+      "returnBasis": "cumulative",
+      "returnAsOf": "2026-04-02",
+      "fee": 0.81,
+      "feeManagement": null,
+      "risk": 4,
+      "inceptionDate": "2021-09-16",
+      "links": {
+        "swedbank": "https://swedbankrobur.fondlista.se/sv/1/details/SE0015948963",
+        "company": "https://www.swedbankrobur.se/fonder-och-kurser/klimatfonder.html",
+        "kid": "https://internetbank.swedbank.se/ConditionsEarchive/download?bankid=1111&id=WEBDOC-PRODE93535696"
+      },
+      "sources": {
+        "sfdr": "https://swedbankrobur.fondlista.se/sv/1/details/SE0015948963",
+        "returns": "https://swedbankrobur.fondlista.se/sv/1/details/SE0015948963",
+        "fee": "https://swedbankrobur.fondlista.se/sv/1/details/SE0015948963",
+        "risk": "https://swedbankrobur.fondlista.se/sv/1/details/SE0015948963",
+        "swedbankAvailability": "https://swedbankrobur.fondlista.se/sv/1/details/SE0015948963"
+      },
+      "fetchedAt": "2026-05-05",
+      "notes": "Startade 2021-09-16 — 5y-historik finns ännu inte. Avkastningssiffror kumulativa per 2026-04-02."
+    },
+    {
+      "name": "Swedbank Robur Climate Bond A",
+      "isin": "SE0020539385",
+      "company": "Swedbank Robur",
+      "type": "Räntefond",
+      "sfdrArticle": 9,
+      "sfdrConfidence": "confirmed",
+      "sfdrQuote": "Article 9 fund according to Sustainable Finance Disclosure Regulation",
+      "darkGreenReason": "Räntefond med klimatfokus, investerar i obligationer utgivna för klimatprojekt (gröna/sustainability-linked bonds).",
+      "ethicalReason": "Inriktning på klimatfinansiering, exklusionspolicy, koppling till Parisavtalets mål.",
+      "return5y": null,
+      "return3y": null,
+      "return1y": 1.07,
+      "returnBasis": "cumulative",
+      "returnAsOf": "2026-05-05",
+      "fee": 0.41,
+      "feeManagement": 0.30,
+      "risk": 2,
+      "inceptionDate": "2023-09-07",
+      "links": {
+        "swedbank": "https://swedbankrobur.fondlista.se/en/1/details/SE0020539385",
+        "company": "https://www.swedbankrobur.se/fonder-och-kurser/klimatfonder/climate-bond.html",
+        "kid": null
+      },
+      "sources": {
+        "sfdr": "https://swedbankrobur.fondlista.se/en/1/details/SE0020539385",
+        "returns": "https://swedbankrobur.fondlista.se/en/1/details/SE0020539385",
+        "fee": "https://swedbankrobur.fondlista.se/en/1/details/SE0020539385",
+        "risk": "https://swedbankrobur.fondlista.se/en/1/details/SE0020539385",
+        "swedbankAvailability": "https://swedbankrobur.fondlista.se/en/1/details/SE0020539385"
+      },
+      "fetchedAt": "2026-05-05",
+      "notes": "Startade 2023-09-07 — kort historik. Endast 1y-avkastning tillgänglig. Värderingsdatum framgår inte explicit."
+    },
+    {
+      "name": "Swedbank Robur Access Edge Global A",
+      "isin": "SE0014429353",
+      "company": "Swedbank Robur",
+      "type": "Aktiefond",
+      "sfdrArticle": 9,
+      "sfdrConfidence": "candidate",
+      "sfdrQuote": null,
+      "darkGreenReason": "Robur har lanserat Access Edge-serien som 'Paris Aligned'-fonder med ~50 % lägre koldioxidavtryck än jämförelseindex och ~10 % allokerat till bolag som bidrar till klimatomställningen. Sökresultat indikerar SFDR-artikel 9, men SFDR-klassningen syns inte direkt på den hämtade fondsidan — bör verifieras i KID/prospekt.",
+      "ethicalReason": "Klimatinriktning enligt Parisavtalet, exklusionspolicy enligt Roburs ramverk.",
+      "return5y": 77.68,
+      "return3y": null,
+      "return1y": 21.03,
+      "returnBasis": "cumulative",
+      "returnAsOf": "2026-05-05",
+      "fee": 0.28,
+      "feeManagement": 0.20,
+      "risk": 4,
+      "inceptionDate": null,
+      "links": {
+        "swedbank": "https://swedbankrobur.fondlista.se/fund/F000015OHL/access-edge-global-a?lang=sv",
+        "company": "https://www.swedbankrobur.se/fonder-och-kurser.html",
+        "kid": null
+      },
+      "sources": {
+        "sfdr": "https://news.cision.com/swedbank/r/swedbank-robur-launches-yet-another-new--paris-aligned--access-edge-fund,c3204616",
+        "returns": "https://swedbankrobur.fondlista.se/fund/F000015OHL/access-edge-global-a?lang=sv",
+        "fee": "https://swedbankrobur.fondlista.se/fund/F000015OHL/access-edge-global-a?lang=sv",
+        "risk": "https://swedbankrobur.fondlista.se/fund/F000015OHL/access-edge-global-a?lang=sv",
+        "swedbankAvailability": "https://swedbankrobur.fondlista.se/fund/F000015OHL/access-edge-global-a?lang=sv"
+      },
+      "fetchedAt": "2026-05-05",
+      "notes": "MARKERAD SOM KANDIDAT: SFDR artikel 9-status framgår inte direkt på fondsidan i hämtad data. Webbsökning indikerar Paris Aligned/artikel 9, men direkt citat saknas. 3y-avkastning saknas på sidan."
+    }
+  ]
+}

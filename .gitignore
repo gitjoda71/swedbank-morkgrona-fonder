@@ -1,0 +1,26 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Node (om vi senare lägger till verktyg)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build artifacts (ej använda just nu, men förberedda)
+dist/
+build/
+.cache/
+
+# Lokala miljöer
+.env
+.env.local
+
+# Claude Code lokala settings
+.claude/settings.local.json
