@@ -4,7 +4,9 @@ En liten statisk webapp som listar SFDR **artikel 9**-fonder ("mörkgröna") och
 etiska fonder som går att köpa via Swedbank, rangordnade efter historisk
 avkastning. Varje datapunkt har en klickbar källa.
 
-> **Live (efter publicering):** _uppdateras med GitHub Pages-URL i samband med deploy_
+> **Live:** <https://gitjoda71.github.io/swedbank-morkgrona-fonder/>
+>
+> **Källkod:** <https://github.com/gitjoda71/swedbank-morkgrona-fonder>
 
 ## Vad sidan gör
 
