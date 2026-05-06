@@ -145,6 +145,41 @@ Implementationssteg:
 5. Verifiera live-URL.
 6. Uppdatera README med live-länk.
 
+## Fas 7 — "Vad fonderna finansierar" (projekt/mottagare)
+
+**Mål:** Visa 3–5 konkreta exempel på vart pengarna i de mörkgröna fonderna
+faktiskt går — bolag fonderna äger aktier i, projekt gröna obligationer
+finansierar, eller välgörenhetsmottagare via Humanfonden.
+
+**Valt fokus (v1, 2026-05-06):** Spår 1 (publika holdings) + Spår 3 (Humanfond-
+donationer). Spår 2 (use of proceeds för enskilda gröna obligationer) skippas i
+v1 — fondrapporterna anger emittent men inte projekt-nivå.
+
+**Shortlist (verifierad mot fondsidan 2026-04-30):**
+
+| # | Mottagare | Spår | Fond | Källa-koll |
+|---|---|---|---|---|
+| 1 | Iberdrola SA (vind/sol, ES) | Investering | Global Impact A 3.32 %, Climate Impact A 3.43 % | swedbankrobur.fondlista.se topp-innehav |
+| 2 | Delta Electronics Inc (effektelektronik, TW) | Investering | Global Impact A 3.02 %, Climate Impact A 3.79 % | swedbankrobur.fondlista.se topp-innehav |
+| 3 | Scatec ASA (sol-utvecklare, NO) | Investering (high yield green bond-emittent) | Climate Bond High Yield A 1.82 % | swedbankrobur.fondlista.se topp-innehav |
+| 4 | Naturskyddsföreningen | Humanfond-donation | Humanfond | swedbank.se anslutna-organisationer |
+| 5 | Barncancerfonden | Humanfond-donation | Humanfond | swedbank.se anslutna-organisationer |
+
+**Risker:**
+- Bolagsvikter ändras månadsvis — datum-stämpel måste finnas i datan.
+- Per-organisation-belopp i Humanfonden är inte publikt nedbrutet (totalt 54 mkr
+  delades ut Hjärtedagen 2026); skriver "okänt" per mottagare.
+- Use of proceeds för Scatec-obligationen verifierad endast på emittent-nivå —
+  exakt projekt anges som "ej offentligt i fondrapport".
+
+**Definition of Done v1:**
+- [x] Roadmap-fas skriven
+- [ ] `data/projects.json` finns och validerar som JSON
+- [ ] Ny sektion "Vad fonderna finansierar" renderas på sidan
+- [ ] Varje rad har klickbar länk till organisationens egen hemsida
+- [ ] Varje rad har klickbar källa till fondbolagets/Swedbanks bekräftelse
+- [ ] Live-URL verifierad efter push
+
 ## Fas 6 — Förbättringar och möjlig automatisering
 
 Ej blockande för MVP. Kandidater:

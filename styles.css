@@ -354,6 +354,117 @@ code {
 }
 .meta-line em { font-style: italic; color: var(--warn); }
 
+/* Projekt-sektion: "Vad fonderna finansierar" */
+.projects-section {
+  margin: 40px 0 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+}
+.projects-section h2 {
+  font-size: 18px;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+.projects-section .muted.small { font-size: 12px; margin-top: 10px; }
+
+.projects-table-wrap {
+  overflow-x: auto;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  margin-top: 12px;
+}
+.projects-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 900px;
+}
+.projects-table thead th {
+  text-align: left;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev-2);
+  white-space: nowrap;
+}
+.projects-table thead th.num { text-align: right; }
+.projects-table tbody td {
+  padding: 14px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  color: var(--text);
+}
+.projects-table tbody tr:last-child td { border-bottom: none; }
+.projects-table tbody tr:hover td { background: rgba(63,185,80,0.03); }
+
+.projects-table .p-org strong { display: block; font-size: 14px; line-height: 1.3; }
+.projects-table .p-sub {
+  font-size: 11px;
+  color: var(--text-mute);
+  margin-top: 3px;
+}
+.projects-table .p-desc {
+  color: var(--text);
+  line-height: 1.5;
+  max-width: 320px;
+}
+.projects-table .p-amount,
+.projects-table .p-date { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.projects-table .p-amount strong { color: var(--accent-strong); }
+.projects-table .p-amount .dim,
+.projects-table .num .dim { color: var(--text-mute); font-size: 11px; font-weight: 400; }
+.projects-table .p-funds { font-size: 12px; color: var(--text-mute); }
+.projects-table .p-funds div + div { margin-top: 3px; }
+.projects-table .p-links { min-width: 200px; }
+.projects-table .p-links .action-link { margin-bottom: 6px; }
+.projects-table .p-links .source-chip { display: inline-block; margin-top: 2px; }
+.projects-table .p-note {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 8px;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.track-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.track-badge.track-investment {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-color: #2a5a32;
+}
+.track-badge.track-bond {
+  background: rgba(88,166,255,0.10);
+  color: #79c0ff;
+  border-color: #2c4a6e;
+}
+.track-badge.track-donation {
+  background: rgba(247,147,177,0.08);
+  color: #f3a3b8;
+  border-color: #693643;
+}
+
+.projects-table .empty-row {
+  text-align: center;
+  color: var(--text-dim);
+  font-style: italic;
+  padding: 24px;
+}
+
 /* Footer */
 .site-footer {
   margin-top: 60px;
@@ -376,4 +487,7 @@ code {
   .controls { grid-template-columns: repeat(2, 1fr); }
   .fund-grid { grid-template-columns: 1fr; }
   .facts, .returns { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .projects-table { font-size: 12px; }
+  .projects-table thead th,
+  .projects-table tbody td { padding: 10px; }
 }

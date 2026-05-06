@@ -15,10 +15,18 @@ const TYPE_BUCKET = {
   Blandfond: "mixed",
 };
 
+const TRACK_LABELS = {
+  "Investering": { label: "Investering", className: "track-investment" },
+  "Grön obligation": { label: "Grön obligation", className: "track-bond" },
+  "Humanfond-donation": { label: "Humanfond-donation", className: "track-donation" },
+};
+
 const state = {
   funds: [],
   filtered: [],
   meta: null,
+  projects: [],
+  projectsMeta: null,
 };
 
 const els = {};
@@ -39,9 +47,23 @@ async function init() {
     return;
   }
 
+  // Lazy-load projekt — sektionen är inte kritisk för fond-listan, så fel
+  // här ska inte stoppa resten av sidan.
+  try {
+    const res = await fetch("data/projects.json", { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      state.projects = data.projects || [];
+      state.projectsMeta = data.meta || null;
+    }
+  } catch (err) {
+    console.warn("Kunde inte ladda projects.json:", err);
+  }
+
   populateFilters();
   bindEvents();
   applyAndRender();
+  renderProjects();
   setFooterDate();
 }
 
@@ -315,6 +337,160 @@ function showLoadError(err) {
       <p>Tekniskt fel: ${escapeHtml(String(err?.message || err))}</p>
       <p>Verifiera att <code>data/funds.json</code> finns och är giltig JSON. Vid lokal körning, starta en enkel http-server i projektroten.</p>
     </div>`;
+}
+
+// ---- Projekt-tabell: "Vad fonderna finansierar" ----
+
+function renderProjects() {
+  const tbody = document.querySelector("#projects-table tbody");
+  if (!tbody) return;
+  tbody.innerHTML = "";
+
+  if (!state.projects.length) {
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td colspan="7" class="empty-row">Inga projekt registrerade ännu.</td>';
+    tbody.appendChild(tr);
+    return;
+  }
+
+  // Sortera: humanfonds-donationer sist (dom har minst kvantitativ data),
+  // i övrigt tyngst vikt först.
+  const sorted = state.projects.slice().sort((a, b) => {
+    const aDon = a.track === "Humanfond-donation" ? 1 : 0;
+    const bDon = b.track === "Humanfond-donation" ? 1 : 0;
+    if (aDon !== bDon) return aDon - bDon;
+    const aw = topWeight(a);
+    const bw = topWeight(b);
+    return bw - aw;
+  });
+
+  for (const p of sorted) {
+    tbody.appendChild(renderProjectRow(p));
+  }
+}
+
+function topWeight(p) {
+  if (!Array.isArray(p.weight) || !p.weight.length) return 0;
+  return Math.max(...p.weight.map((w) => w.percent || 0));
+}
+
+function renderProjectRow(p) {
+  const tr = document.createElement("tr");
+
+  // Organisation
+  const tdOrg = document.createElement("td");
+  tdOrg.className = "p-org";
+  const orgStrong = document.createElement("strong");
+  orgStrong.textContent = p.organization || "—";
+  tdOrg.appendChild(orgStrong);
+  if (p.country || p.category) {
+    const sub = document.createElement("div");
+    sub.className = "p-sub";
+    sub.textContent = [p.country, p.category].filter(Boolean).join(" · ");
+    tdOrg.appendChild(sub);
+  }
+  tr.appendChild(tdOrg);
+
+  // Vad pengarna går till
+  const tdDesc = document.createElement("td");
+  tdDesc.className = "p-desc";
+  tdDesc.textContent = p.description || "—";
+  tr.appendChild(tdDesc);
+
+  // Belopp / vikt
+  const tdAmt = document.createElement("td");
+  tdAmt.className = "p-amount num";
+  tdAmt.innerHTML = formatAmount(p);
+  tr.appendChild(tdAmt);
+
+  // Datum
+  const tdDate = document.createElement("td");
+  tdDate.className = "p-date num";
+  tdDate.textContent = p.date || "okänt";
+  tr.appendChild(tdDate);
+
+  // Fond
+  const tdFunds = document.createElement("td");
+  tdFunds.className = "p-funds";
+  if (Array.isArray(p.funds) && p.funds.length) {
+    tdFunds.innerHTML = p.funds.map((f) => `<div>${escapeHtml(f)}</div>`).join("");
+  } else {
+    tdFunds.textContent = "—";
+  }
+  tr.appendChild(tdFunds);
+
+  // Spår
+  const tdTrack = document.createElement("td");
+  tdTrack.className = "p-track";
+  const trackInfo = TRACK_LABELS[p.track] || { label: p.track || "—", className: "" };
+  const badge = document.createElement("span");
+  badge.className = "track-badge " + trackInfo.className;
+  badge.textContent = trackInfo.label;
+  tdTrack.appendChild(badge);
+  tr.appendChild(tdTrack);
+
+  // Länkar
+  const tdLinks = document.createElement("td");
+  tdLinks.className = "p-links";
+  if (p.orgLink) {
+    const a = document.createElement("a");
+    a.href = p.orgLink;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.className = "action-link primary";
+    a.textContent = "Hemsida ↗";
+    a.title = p.orgLink;
+    tdLinks.appendChild(a);
+  }
+  if (p.sourceUrl) {
+    const a = document.createElement("a");
+    a.href = p.sourceUrl;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.className = "source-chip";
+    a.title = p.sourceLabel || p.sourceUrl;
+    a.innerHTML = `<span class="key">Källa:</span>${escapeHtml(shortHost(p.sourceUrl))}`;
+    tdLinks.appendChild(a);
+  }
+  if (p.notes) {
+    const note = document.createElement("div");
+    note.className = "p-note";
+    note.textContent = p.notes;
+    tdLinks.appendChild(note);
+  }
+  tr.appendChild(tdLinks);
+
+  return tr;
+}
+
+function formatAmount(p) {
+  if (p.amount != null) {
+    const unit = p.amountUnit || "";
+    return `<strong>${escapeHtml(String(p.amount))} ${escapeHtml(unit)}</strong>`;
+  }
+  if (Array.isArray(p.weight) && p.weight.length) {
+    return p.weight
+      .map(
+        (w) =>
+          `<div><strong>${(w.percent ?? 0).toFixed(2)} %</strong> <span class="dim">${escapeHtml(shortFundName(w.fund))}</span></div>`
+      )
+      .join("");
+  }
+  return '<span class="dim">okänt</span>';
+}
+
+function shortFundName(name) {
+  if (!name) return "";
+  return name.replace(/^Swedbank Robur /, "").replace(/^Swedbank /, "");
+}
+
+function shortHost(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "länk";
+  }
 }
 
 // Utilities

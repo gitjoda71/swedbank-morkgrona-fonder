@@ -88,6 +88,56 @@
 - <https://www.swedbank.se/privat/spara-och-placera/fonder/hallbarhet-i-fonder.html>
 - <https://news.cision.com/swedbank/>
 
+## Sektion "Vad fonderna finansierar" — Fas 7 (2026-05-06)
+
+Lade till `data/projects.json` med 5 konkreta mottagare:
+
+### Spår 1 — Investeringar (publika holdings)
+
+**Iberdrola SA** (spanskt energi, vind/sol/vatten)
+- Topp-2 i Global Impact A: **3.32 %** per 2026-04-30
+- Topp-5 i Climate Impact A: **3.43 %** per 2026-04-30
+- Källa: <https://swedbankrobur.fondlista.se/sv/1/details/SE0011167899>
+- Org-länk: <https://www.iberdrola.com/>
+
+**Delta Electronics Inc** (taiwanesisk effektelektronik, EV-laddning, sol-inverters)
+- Topp-4 i Global Impact A: **3.02 %** per 2026-04-30
+- Topp-2 i Climate Impact A: **3.79 %** per 2026-04-30
+- Källa: <https://swedbankrobur.fondlista.se/sv/1/details/SE0015948963>
+- Org-länk: <https://www.deltaww.com/>
+
+**Scatec ASA** (norsk solkraftsutvecklare)
+- Topp-innehav i Climate Bond High Yield A: **1.82 %** per 2026-04-30 (företagsobligation)
+- Källa: <https://swedbankrobur.fondlista.se/en/1/details/SE0010598367>
+- Org-länk: <https://scatec.com/>
+- Notering: 60.19 % av fondens innehav klassas som hållbara obligationer enligt
+  fondsidan, men exakt vilka enskilda obligationer / use-of-proceeds-projekt som
+  Scatec-positionen finansierar är inte nedbrutet — det skulle kräva direkt-
+  läsning av Scatecs Green Bond Reports.
+
+### Spår 3 — Humanfond-donationer
+
+**Naturskyddsföreningen** och **Barncancerfonden** valda som representativa
+exempel ur de 76 anslutna organisationerna.
+- Direkt-länkar verifierade 2026-05-06 mot
+  <https://www.swedbank.se/privat/spara-och-placera/fonder/hallbarhet-i-fonder/humanfond/anslutna-organisationer.html>
+  - <https://www.naturskyddsforeningen.se/>
+  - <https://www.barncancerfonden.se/>
+- Belopp **per organisation är inte publikt nedbrutet** — totalt utdelat på
+  Hjärtedagen 14 februari 2026: **ca 54 miljoner kr** mellan alla 76
+  organisationer, fördelningen styrs av spararnas egna val.
+- Källa total: <https://www.swedbank-aktiellt.se/2026/februari/vara_sparare_skanker_54_miljoner_kr_till_valgorenhet.csp>
+
+### Vad som *inte* fanns att verifiera
+
+- **Greenpeace, WWF** — inte i Humanfondens 76-listan per 2026-05-06.
+- **Per-bolag SEK-belopp** för fondernas innehav är inte publikt på Roburs
+  fondsidor — bara portföljvikt i procent. För absoluta belopp skulle man
+  behöva fondvärde × vikt, vilket finns på fondsidan men inte hämtades.
+- **Specifikt grön-obligations-projekt** (t.ex. "vindpark X i Marocko som
+  Scatec-obligationen finansierar"): kräver Scatec Green Bond Report-PDF,
+  inte tillgängligt utan direkt PDF-läsning.
+
 ## Nästa steg
 
 - [ ] Verifiera Access Edge Global A:s SFDR-status mot KID/prospekt.

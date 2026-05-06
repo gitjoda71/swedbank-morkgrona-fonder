@@ -15,6 +15,10 @@ avkastning. Varje datapunkt har en klickbar källa.
 - Sortering: bäst avkastning (5y → 3y → 1y), lägst avgift, lägst risk, namn
 - Per fond: avkastning 1y/3y/5y, avgift, risk, ISIN, "mörkgrön/etisk för att…",
   länkar till fondbolag och Swedbank, samt **källa per kritisk datapunkt** som chips
+- Sektion **"Vad fonderna finansierar"**: konkreta bolag och organisationer som
+  fonderna äger aktier/obligationer i, eller donerar till via Humanfonden — med
+  klickbar länk till organisationens egen hemsida och källa hos fondbolaget.
+  Datafil: [`data/projects.json`](data/projects.json).
 - Disclaimer: historisk avkastning är ingen garanti för framtida avkastning
 
 ## Datakällor och urval
