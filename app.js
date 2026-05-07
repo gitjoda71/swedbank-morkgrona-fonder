@@ -62,6 +62,7 @@ async function init() {
 
   populateFilters();
   bindEvents();
+  bindProjectJumpHandler();
   applyAndRender();
   renderProjects();
   setFooterDate();
@@ -279,6 +280,10 @@ function renderCard(f) {
     sourcesEl.appendChild(span);
   }
 
+  // Mini-projektlista — vilka projekt/mottagare den här fonden finansierar
+  const miniWrap = root.querySelector(".mini-projects");
+  renderMiniProjects(miniWrap, f);
+
   // Fetched date + notes
   root.querySelector(".fetched-at").textContent = f.fetchedAt || "okänt";
   if (f.notes) {
@@ -288,6 +293,114 @@ function renderCard(f) {
   }
 
   return node;
+}
+
+function renderMiniProjects(wrap, fund) {
+  if (!wrap) return;
+  if (!Array.isArray(state.projects) || !state.projects.length) {
+    wrap.hidden = true;
+    return;
+  }
+  const matches = state.projects
+    .filter((p) => Array.isArray(p.funds) && p.funds.includes(fund.name))
+    .sort((a, b) =>
+      (a.organization || "").localeCompare(b.organization || "", "sv")
+    );
+
+  if (!matches.length) {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+
+  const MAX = 3;
+  const visible = matches.slice(0, MAX);
+  const overflow = matches.length - visible.length;
+
+  const list = wrap.querySelector(".mini-projects-list");
+  list.innerHTML = "";
+  for (const p of visible) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.className = "mini-project-link";
+    a.href = `#project-${p.id}`;
+    a.dataset.projectJump = p.id;
+    a.title = p.organization || "";
+    const org = document.createElement("span");
+    org.className = "mp-org";
+    org.textContent = p.organization || "—";
+    a.appendChild(org);
+    if (p.country || p.category) {
+      const sub = document.createElement("span");
+      sub.className = "mp-sub";
+      sub.textContent = [p.country, p.category].filter(Boolean).join(" · ");
+      a.appendChild(sub);
+    }
+    li.appendChild(a);
+    list.appendChild(li);
+  }
+
+  const more = wrap.querySelector(".mini-projects-more");
+  if (overflow > 0) {
+    more.hidden = false;
+    more.textContent = `+${overflow} till — visa hela tabellen ↓`;
+    more.dataset.projectJump = "__all__";
+    more.href = "#section-projects";
+  } else {
+    more.hidden = true;
+    more.removeAttribute("data-project-jump");
+  }
+}
+
+// Delegerad klickhanterare för mini-list-länkarna och "+N till"-länken.
+// Vi tar över default-hash-navigeringen för att kunna lägga till offset
+// och pulserande highlight-animation.
+function bindProjectJumpHandler() {
+  document.addEventListener("click", (ev) => {
+    const link = ev.target.closest("[data-project-jump]");
+    if (!link) return;
+    const id = link.dataset.projectJump;
+    if (!id) return;
+    ev.preventDefault();
+    if (id === "__all__") {
+      jumpToTable();
+    } else {
+      jumpToProjectRow(id);
+    }
+  });
+}
+
+function jumpToTable() {
+  const sec = document.getElementById("section-projects");
+  if (!sec) return;
+  const y = sec.getBoundingClientRect().top + window.pageYOffset - 80;
+  window.scrollTo({ top: y, behavior: "smooth" });
+}
+
+function jumpToProjectRow(projectId) {
+  const row = document.getElementById(`project-${projectId}`);
+  if (!row) {
+    jumpToTable();
+    return;
+  }
+  // Räkna offset själva istället för scrollIntoView, så att eventuell sticky
+  // header inte täcker raden och vi kan välja en behaglig lufthöjd.
+  const rect = row.getBoundingClientRect();
+  const targetY =
+    rect.top + window.pageYOffset - Math.max(80, window.innerHeight / 3);
+  window.scrollTo({ top: targetY, behavior: "smooth" });
+
+  // Pulserande highlight: ta bort ev. tidigare klass och lägg på nytt så
+  // att animationen restartar om man klickar på samma rad igen.
+  row.classList.remove("row-highlight");
+  // Force reflow för att restarta CSS-animationen.
+  // eslint-disable-next-line no-unused-expressions
+  row.offsetWidth;
+  row.classList.add("row-highlight");
+  // Rensa klassen när animationen är klar (~2 s).
+  window.setTimeout(() => {
+    row.classList.remove("row-highlight");
+  }, 2200);
 }
 
 function setReturn(el, val, basis) {
@@ -377,6 +490,7 @@ function topWeight(p) {
 
 function renderProjectRow(p) {
   const tr = document.createElement("tr");
+  if (p.id) tr.id = `project-${p.id}`;
 
   // Organisation
   const tdOrg = document.createElement("td");

@@ -180,6 +180,77 @@ v1 — fondrapporterna anger emittent men inte projekt-nivå.
 - [ ] Varje rad har klickbar källa till fondbolagets/Swedbanks bekräftelse
 - [ ] Live-URL verifierad efter push
 
+## Fas 8 — Mini-projektlista per fondkort + projektspecifika org-URL:er
+
+**Status:** påbörjad 2026-05-07.
+
+### Mål
+1. Varje fondkort visar de projekt/mottagare ur `data/projects.json` vars
+   `funds[]`-array innehåller fondens namn — som en kompakt klickbar lista
+   (max 3 rader). Klick scrollar till motsvarande rad i tabellen och
+   highlightar den i ~2 s.
+2. Uppgradera `orgLink` i `data/projects.json` från landingpages till
+   projektspecifika undersidor på respektive organisations egen domän.
+   Lägg till nya fält `orgLinkLabel` + `projectPeriod`.
+
+### Vad som ingår i v1 vs v2
+
+**v1 (ska in i första pushen):**
+- Mini-listan i fondkortet renderas, är keyboard-accessible och scrollar
+  till tr-id med `scrollIntoView({behavior:"smooth", block:"center"})`.
+- Tabellraden får CSS-klass `.row-highlight` i ~2 s med pulserande
+  `--accent-soft → --accent-strong`-bakgrund via `@keyframes`.
+- Varje `<tr>` får `id="project-${p.id}"`.
+- Sticky-offset: scroll med ~80 px luft i toppen så att eventuell sticky
+  header inte täcker raden.
+- Stack ner snyggt på mobil (font-size 12, ingen sidoscroll).
+- Minst **2 av 5** `orgLink` uppgraderade till projektspecifika URL:er.
+
+**v2 (efter v1-push):**
+- Resten (3 av 5) `orgLink` uppgraderade.
+- `orgLinkLabel` + `projectPeriod` tillagda för alla 5.
+- README + research/notes.md uppdaterade med curl-verifieringen.
+
+### Kandidater per projekt — research-plan
+
+| # | Projekt | Aktuell orgLink | Kandidat-URL till projekt | Verifieringsmetod |
+|---|---|---|---|---|
+| 1 | Iberdrola SA | iberdrola.com (landing) | iberdrola.com/about-us/our-activities/offshore-wind/wikinger-offshore-wind-farm eller liknande namngiven anläggning | curl -sI HTTP 200 + grep "Wikinger\|Offshore" |
+| 2 | Delta Electronics | deltaww.com (landing) | deltaww.com/.../ev-charging eller .../solar-pv-inverters | curl -sI HTTP 200 + grep "EV\|inverter" |
+| 3 | Scatec ASA | scatec.com (landing) | scatec.com/projects/<namngiven park> | curl -sI HTTP 200 + grep park-namn |
+| 4 | Naturskyddsföreningen | naturskyddsforeningen.se (landing) | undersida om Hjärtedagen/Humanfond-stöd om finns, annars behåll landing | curl-grep "humanfond\|hjärtedagen" |
+| 5 | Barncancerfonden | barncancerfonden.se (landing) | undersida om Humanfond/företagsstöd om finns, annars behåll landing | curl-grep "humanfond\|swedbank" |
+
+### Tekniska beslut
+- Mini-listan renderas inuti `renderCard(f)` i `app.js`, hämtar projekt
+  från `state.projects.filter(p => p.funds.includes(f.name))` sorterade
+  efter `organization` A–Ö.
+- Klickhanterare: en delegerad listener på `<main>` som matchar
+  `[data-project-id]`, scrollar och stoppar default-href hash-navigeringen
+  så att vi kan justera offset + lägga till highlight-klassen.
+- Kort utan projekt: `<section class="mini-projects">` döljs (ingen
+  rubrik renderas).
+- Tillgänglighet: `<a href="#project-{id}">` med riktig hash så att även
+  middle-click / "öppna i ny flik" fungerar.
+
+### Definition of Done
+
+**v1:**
+- [ ] Mini-listan synlig i fondkortet för minst 3 fonder (Global Impact,
+      Climate Impact, Climate Bond High Yield, Humanfond).
+- [ ] Klick scrollar till rätt rad och pulsar i ~2 s.
+- [ ] Tab + Enter fungerar (keyboard-accessibility).
+- [ ] `data/projects.json` validerar som JSON.
+- [ ] Live-curl visar `id="project-..."` i HTML och mini-list-länkar i
+      någon fond-card.
+
+**v2:**
+- [ ] ≥3 av 5 `orgLink` är projektspecifika sidor på org:s egen domän.
+- [ ] `orgLinkLabel` + `projectPeriod` (eller null + förklaring) finns
+      för alla 5.
+- [ ] research/notes.md har curl-output per uppgraderad URL.
+- [ ] README nämner mini-list-funktionen.
+
 ## Fas 6 — Förbättringar och möjlig automatisering
 
 Ej blockande för MVP. Kandidater:

@@ -345,6 +345,83 @@ code {
 .source-chip:hover { color: var(--link); border-color: var(--border); text-decoration: none; }
 .source-chip .key { color: var(--text-dim); margin-right: 4px; }
 
+/* Mini-projektlista i fondkortet */
+.mini-projects {
+  margin: 0;
+  padding: 10px 0 2px;
+  border-top: 1px dashed var(--border-soft);
+}
+.mini-projects[hidden] { display: none; }
+.mini-projects-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.mini-projects-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mini-project-link {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 1.35;
+  transition: border-color 0.15s, background 0.15s;
+}
+.mini-project-link:hover,
+.mini-project-link:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  text-decoration: none;
+  outline: none;
+}
+.mini-project-link .mp-org {
+  font-weight: 600;
+  color: var(--text);
+}
+.mini-project-link:hover .mp-org,
+.mini-project-link:focus-visible .mp-org { color: var(--accent-strong); }
+.mini-project-link .mp-sub {
+  font-size: 11px;
+  color: var(--text-mute);
+}
+.mini-projects-more {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-mute);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+}
+.mini-projects-more[hidden] { display: none; }
+.mini-projects-more:hover { color: var(--accent-strong); }
+
+/* Highlight-animation för rad i projekttabellen vid scroll-till */
+@keyframes rowHighlightPulse {
+  0%   { background: transparent; box-shadow: inset 3px 0 0 transparent; }
+  15%  { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent-strong); }
+  50%  { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent-strong); }
+  75%  { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent-strong); }
+  100% { background: transparent; box-shadow: inset 3px 0 0 transparent; }
+}
+.projects-table tbody tr.row-highlight td {
+  animation: rowHighlightPulse 2s ease-in-out 1;
+}
+
 /* Meta line */
 .meta-line {
   font-size: 11px;
@@ -490,4 +567,17 @@ code {
   .projects-table { font-size: 12px; }
   .projects-table thead th,
   .projects-table tbody td { padding: 10px; }
+  .mini-project-link { font-size: 11.5px; padding: 6px 8px; }
+  .mini-project-link .mp-sub { font-size: 10.5px; }
+  .mini-projects-title { font-size: 10.5px; }
+}
+
+/* Respektera användarens prefer-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .projects-table tbody tr.row-highlight td {
+    animation: none;
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent-strong);
+  }
+  html { scroll-behavior: auto; }
 }
