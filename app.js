@@ -553,9 +553,16 @@ function renderProjectRow(p) {
     a.target = "_blank";
     a.rel = "noopener";
     a.className = "action-link primary";
-    a.textContent = "Hemsida ↗";
+    // Om orgLinkLabel finns → visa det som synligt label, annars fallback "Hemsida ↗"
+    a.textContent = p.orgLinkLabel ? `${p.orgLinkLabel} ↗` : "Hemsida ↗";
     a.title = p.orgLink;
     tdLinks.appendChild(a);
+  }
+  if (p.projectPeriod) {
+    const period = document.createElement("div");
+    period.className = "p-period";
+    period.textContent = `Period: ${p.projectPeriod}`;
+    tdLinks.appendChild(period);
   }
   if (p.sourceUrl) {
     const a = document.createElement("a");

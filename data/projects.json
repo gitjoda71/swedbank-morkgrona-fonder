@@ -1,9 +1,13 @@
 {
   "meta": {
-    "lastUpdated": "2026-05-06",
-    "schemaVersion": 1,
+    "lastUpdated": "2026-05-07",
+    "schemaVersion": 2,
     "scope": "Konkreta bolag, projekt och mottagare som fått pengar via de mörkgröna (SFDR art.9) Robur-fonderna i data/funds.json. Tre möjliga spår: Investering (publika holdings), Grön obligation (use-of-proceeds), Humanfond-donation (välgörenhetsmottagare).",
-    "verificationRule": "Varje rad ska ha både en orgLink (organisationens egen sida) och en sourceUrl (fondbolagets/Swedbanks bekräftelse på att fonden faktiskt äger eller donerar). Belopp eller datum som inte hittas explicit anges som null + förklaring i notes.",
+    "verificationRule": "Varje rad ska ha både en orgLink (organisationens egen sida) och en sourceUrl (fondbolagets/Swedbanks bekräftelse på att fonden faktiskt äger eller donerar). Belopp eller datum som inte hittas explicit anges som null + förklaring i notes. orgLink ska ge HTTP 200 vid curl och innehållet ska faktiskt beskriva projektet — annars behålls landingpage med null projectPeriod.",
+    "schemaChangelog": [
+      "v2 (2026-05-07): orgLinkLabel + projectPeriod tillagda. orgLink uppgraderad till projektspecifik undersida där det är curl-verifierbart (Delta, Scatec, Naturskyddsföreningen). Iberdrola och Barncancerfonden behåller landingpage — se notes per rad.",
+      "v1 (2026-05-06): initial dataset med 5 mottagare."
+    ],
     "sources": [
       "https://swedbankrobur.fondlista.se/sv/1/details/SE0011167899",
       "https://swedbankrobur.fondlista.se/sv/1/details/SE0015948963",
@@ -32,9 +36,11 @@
         "Swedbank Robur Climate Impact A"
       ],
       "orgLink": "https://www.iberdrola.com/",
+      "orgLinkLabel": "Iberdrola — företagshemsida",
+      "projectPeriod": null,
       "sourceUrl": "https://swedbankrobur.fondlista.se/sv/1/details/SE0011167899",
       "sourceLabel": "Robur fondsida – topp-innehav 2026-04-30",
-      "notes": "Vikt avser fondens portföljandel, inte SEK-belopp (det är inte publikt nedbrutet per innehav på fondsidan). Topp-2-innehav i Global Impact A och topp-5 i Climate Impact A per 2026-04-30."
+      "notes": "Vikt avser fondens portföljandel, inte SEK-belopp. Topp-2 i Global Impact A och topp-5 i Climate Impact A per 2026-04-30. orgLink förblir landingpage: hela iberdrola.com är bot-blockerad (HTTP 403 mot curl/WebFetch även med browser-User-Agent), så projektspecifika sidor som /about-us/what-we-do/offshore-wind-energy/wikinger-offshore-wind-farm kan inte verifieras enligt vår regel om curl HTTP 200 — hellre tomt fält än hallucinerad URL."
     },
     {
       "id": "delta-electronics",
@@ -54,10 +60,12 @@
         "Swedbank Robur Global Impact A",
         "Swedbank Robur Climate Impact A"
       ],
-      "orgLink": "https://www.deltaww.com/",
+      "orgLink": "https://www.deltaww.com/en-US/products/ev-charging",
+      "orgLinkLabel": "EV Charging-produktportfölj (AC/DC chargers, Charging Management System)",
+      "projectPeriod": "Aktiv produktportfölj (sidan listar lanseringar 2019, 2021, 2022, 2024, 2026)",
       "sourceUrl": "https://swedbankrobur.fondlista.se/sv/1/details/SE0015948963",
       "sourceLabel": "Robur fondsida – topp-innehav 2026-04-30",
-      "notes": "Topp-4-innehav i Global Impact A och topp-2 i Climate Impact A per 2026-04-30."
+      "notes": "Topp-4 i Global Impact A och topp-2 i Climate Impact A per 2026-04-30. orgLink uppgraderad 2026-05-07 till EV charging-lösningssidan på deltaww.com (curl HTTP 200 verifierad). Sidan beskriver Deltas produktportfölj inom EV-laddning — inte en enskild kundinstallation."
     },
     {
       "id": "scatec",
@@ -75,10 +83,12 @@
       "funds": [
         "Swedbank Robur Climate Bond High Yield A"
       ],
-      "orgLink": "https://scatec.com/",
+      "orgLink": "https://www.scatec.com/en/project/egypt/",
+      "orgLinkLabel": "Benban Solar Park, Egypten — 380 MW",
+      "projectPeriod": "Operativ sedan 2019",
       "sourceUrl": "https://swedbankrobur.fondlista.se/en/1/details/SE0010598367",
       "sourceLabel": "Robur fondsida – topp-innehav 2026-04-30",
-      "notes": "Räntefonden investerar i företagsobligationer från Scatec; exakt vilka enskilda obligationer eller specifika solparksprojekt som obligationerna finansierar är inte nedbrutet på fondsidan. 60.19 % av fondens innehav är klassade som hållbara obligationer."
+      "notes": "Räntefonden investerar i företagsobligationer från Scatec; exakt vilka enskilda obligationer eller specifika solparksprojekt som obligationerna finansierar är inte nedbrutet på fondsidan. 60.19 % av fondens innehav är klassade som hållbara obligationer. orgLink uppgraderad 2026-05-07 till Egypten-portföljsidan (Benban, 380 MW, operativ sedan 2019) på scatec.com (curl HTTP 200 verifierad, sidan citerar 'with 380 MW in operation, the company is the largest solar developer in Egypt')."
     },
     {
       "id": "naturskyddsforeningen",
@@ -94,10 +104,12 @@
       "funds": [
         "Swedbank Humanfond"
       ],
-      "orgLink": "https://www.naturskyddsforeningen.se/",
+      "orgLink": "https://www.naturskyddsforeningen.se/artiklar/swedbank-robur-humanfond/",
+      "orgLinkLabel": "Förmånstagare Swedbank Robur Humanfond — 161 237 kr (2023)",
+      "projectPeriod": "Publicerad 2021-05-27, senast redovisad utdelning 2023",
       "sourceUrl": "https://www.swedbank.se/privat/spara-och-placera/fonder/hallbarhet-i-fonder/humanfond/anslutna-organisationer.html",
       "sourceLabel": "Swedbank – anslutna organisationer i Humanfonden",
-      "notes": "Belopp per organisation är inte publikt nedbrutet. Totalt delades ca 54 miljoner kr ut till 76 organisationer på Hjärtedagen i februari 2026; fördelningen styrs av spararnas egna val. Källa total: https://www.swedbank-aktiellt.se/2026/februari/vara_sparare_skanker_54_miljoner_kr_till_valgorenhet.csp"
+      "notes": "Belopp per organisation är inte publikt nedbrutet hos Swedbank. Totalt delades ca 54 miljoner kr ut till 76 organisationer på Hjärtedagen i februari 2026; fördelningen styrs av spararnas egna val. Källa total: https://www.swedbank-aktiellt.se/2026/februari/vara_sparare_skanker_54_miljoner_kr_till_valgorenhet.csp. orgLink uppgraderad 2026-05-07 till Naturskyddsföreningens egen artikel om Humanfond-relationen (curl HTTP 200 verifierad, sidan citerar 'Två procent av fondens värde delas årligen ut till Naturskyddsföreningen' och anger 161 237 kr mottaget 2023)."
     },
     {
       "id": "barncancerfonden",
@@ -114,9 +126,11 @@
         "Swedbank Humanfond"
       ],
       "orgLink": "https://www.barncancerfonden.se/",
+      "orgLinkLabel": "Barncancerfonden — företagshemsida",
+      "projectPeriod": null,
       "sourceUrl": "https://www.swedbank.se/privat/spara-och-placera/fonder/hallbarhet-i-fonder/humanfond/anslutna-organisationer.html",
       "sourceLabel": "Swedbank – anslutna organisationer i Humanfonden",
-      "notes": "Belopp per organisation är inte publikt nedbrutet. Totalt 54 miljoner kr utdelade på Hjärtedagen 2026 till 76 organisationer; fördelningen styrs av spararnas val."
+      "notes": "Belopp per organisation är inte publikt nedbrutet. Totalt 54 miljoner kr utdelade på Hjärtedagen 2026 till 76 organisationer; fördelningen styrs av spararnas val. orgLink förblir landingpage: ingen sida på barncancerfonden.se nämner explicit Humanfond eller Swedbank-samarbetet (deras /for-foretag/sa-kan-ditt-foretag-stodja-oss/ listar bara generella partnernivåer). Hellre landingpage än vilseledande sida — se feedback_verify_sfdr_direct."
     }
   ]
 }

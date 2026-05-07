@@ -144,3 +144,77 @@ exempel ur de 76 anslutna organisationerna.
 - [ ] Lägg till 3y/5y-avkastning för Humanfond när källa hittats.
 - [ ] Söka externa fondbolag (Storebrand, Handelsbanken, BGF, Nordea) som har art.9 i Swedbanks utbud.
 - [ ] När minst 10 fonder finns: överväg automatisk uppdatering via cron.
+
+## Fas 8 — orgLink-uppgradering till projektspecifika URL:er (2026-05-07)
+
+Mål: byt `orgLink` i `data/projects.json` från landingpages till
+projektspecifika undersidor på respektive organisations egen domän,
+plus nya fält `orgLinkLabel` + `projectPeriod`.
+
+### Verifieringsmetod
+För varje kandidat-URL:
+1. `curl -sIL -A "<browser-UA>" <URL>` → måste returnera HTTP 200
+2. `curl -sL ... | grep -ioE` mot relevanta projekttermer → innehållet
+   ska faktiskt beskriva projektet
+3. `WebFetch` med strukturerad prompt → extrahera projektnamn, period,
+   citat
+
+### Resultat per organisation
+
+#### 1. Iberdrola SA — BEHÅLL landingpage
+- **Försökt URL:** `https://www.iberdrola.com/about-us/what-we-do/offshore-wind-energy/wikinger-offshore-wind-farm`
+- **Curl-status:** `HTTP/1.1 403 Forbidden` (även med browser-User-Agent)
+- **Slutsats:** Hela `iberdrola.com` är bot-blockerad. Även landingpagen
+  `https://www.iberdrola.com/` returnerar 403 mot curl/WebFetch. URL:en
+  finns i Google-indexet och fungerar i riktiga browsers, men kan inte
+  verifieras enligt vår regel om HTTP 200 från bot. Beslut: behåll
+  landingpage med `projectPeriod: null` och förklaring i `notes`. Hellre
+  tomt än hallucinerad URL.
+- Testade subsidiärer (`scottishpower.com`, `iberdrola.es`) — alla blockerar.
+
+#### 2. Delta Electronics Inc — UPPGRADERAD ✓
+- **Ny URL:** `https://www.deltaww.com/en-US/products/ev-charging`
+- **Curl-status:** `HTTP/1.1 200 OK`
+- **Innehållsmatch:** sidan listar EV-charging-produkter (AC Charger, DC Charger,
+  Charging Management System), citat: *"Delta AC chargers have a power output
+  ranging from 7 to 22 kW."*
+- **orgLinkLabel:** "EV Charging-produktportfölj (AC/DC chargers, Charging
+  Management System)"
+- **projectPeriod:** "Aktiv produktportfölj (sidan listar lanseringar 2019,
+  2021, 2022, 2024, 2026)"
+- Notering: lösningssida snarare än enskild kundinstallation.
+
+#### 3. Scatec ASA — UPPGRADERAD ✓
+- **Ny URL:** `https://www.scatec.com/en/project/egypt/`
+- **Curl-status:** `HTTP/1.1 200 OK`
+- **Innehållsmatch:** matchar `Benban`, `Egypt`, `MW`, `2019`, `Solar`. WebFetch
+  citat: *"Scatec entered the market in 2015 and with 380 MW in operation, the
+  company is the largest solar developer in Egypt."*
+- **orgLinkLabel:** "Benban Solar Park, Egypten — 380 MW"
+- **projectPeriod:** "Operativ sedan 2019"
+
+#### 4. Naturskyddsföreningen — UPPGRADERAD ✓
+- **Ny URL:** `https://www.naturskyddsforeningen.se/artiklar/swedbank-robur-humanfond/`
+- **Curl-status:** `HTTP/1.1 200 OK`
+- **Innehållsmatch:** matchar `Humanfond`, `Robur`, `Swedbank`. WebFetch citat:
+  *"Två procent av fondens värde delas årligen ut till Naturskyddsföreningen"*
+  och *"Under 2023 fick Naturskyddsföreningen ta emot 161 237 kronor"*.
+- **orgLinkLabel:** "Förmånstagare Swedbank Robur Humanfond — 161 237 kr (2023)"
+- **projectPeriod:** "Publicerad 2021-05-27, senast redovisad utdelning 2023"
+
+#### 5. Barncancerfonden — BEHÅLL landingpage
+- **Försökt URL:** `https://www.barncancerfonden.se/for-foretag/sa-kan-ditt-foretag-stodja-oss/`
+- **Curl-status:** `HTTP/1.1 200 OK`
+- **Slutsats:** Sidan finns men nämner INTE Humanfond eller Swedbank explicit
+  — den listar bara generella företagspartner-nivåer (Huvudpartner från 2 MSEK,
+  Partner från 500 000 kr). Det skulle vara vilseledande att kalla den
+  "projektspecifik". Beslut: behåll landingpage med `projectPeriod: null`,
+  förklaring i `notes`. Hellre rätt-tom än fel-specifik.
+
+### Sammanfattning Fas 8
+- **3 av 5 uppgraderade till projektspecifika URL:er** (Delta, Scatec,
+  Naturskyddsföreningen) — överträffar v1 DoD-kravet på minst 2 av 5.
+- **2 av 5 behåller landingpage** med dokumenterad anledning:
+  - Iberdrola: domän bot-blockerad, går inte att verifiera 200.
+  - Barncancerfonden: ingen sida på domänen nämner Humanfond/Swedbank.
+- Alla 5 har nu `orgLinkLabel` + `projectPeriod` (ev. `null` med förklaring).

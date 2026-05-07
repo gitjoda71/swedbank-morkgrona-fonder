@@ -17,8 +17,13 @@ avkastning. Varje datapunkt har en klickbar källa.
   länkar till fondbolag och Swedbank, samt **källa per kritisk datapunkt** som chips
 - Sektion **"Vad fonderna finansierar"**: konkreta bolag och organisationer som
   fonderna äger aktier/obligationer i, eller donerar till via Humanfonden — med
-  klickbar länk till organisationens egen hemsida och källa hos fondbolaget.
+  klickbar länk till organisationens egen hemsida (helst en projektspecifik
+  undersida med `orgLinkLabel` + `projectPeriod`) och källa hos fondbolaget.
   Datafil: [`data/projects.json`](data/projects.json).
+- **Mini-projektlista i varje fondkort**: visar (max 3) bolag/mottagare som just
+  den fonden finansierar. Klick scrollar smooth till motsvarande rad i tabellen
+  och pulsar raden i ~2 s med accent-färg. Keyboard-accessible (Tab + Enter,
+  riktiga `<a href="#project-id">`-länkar). Respekterar `prefers-reduced-motion`.
 - Disclaimer: historisk avkastning är ingen garanti för framtida avkastning
 
 ## Datakällor och urval

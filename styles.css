@@ -500,6 +500,12 @@ code {
 .projects-table .p-links { min-width: 200px; }
 .projects-table .p-links .action-link { margin-bottom: 6px; }
 .projects-table .p-links .source-chip { display: inline-block; margin-top: 2px; }
+.projects-table .p-period {
+  font-size: 11px;
+  color: var(--text-mute);
+  margin-top: 6px;
+  line-height: 1.4;
+}
 .projects-table .p-note {
   font-size: 11px;
   color: var(--text-dim);
